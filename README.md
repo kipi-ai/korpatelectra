@@ -1,13 +1,16 @@
-# 특허분야 특화된 한국어 AI언어모델 KorPatELECTRA
-KorPatELECTRA(Korean Patent ELECTRA)는 [한국특허정보원](https://www.kipi.or.kr)이 연구개발한 AI 언어모델입니다. 
-<br>특허분야 한국어 자연어처리 문제 해결 및 특허산업분야의 지능정보화 인프라 마련을 위해 기존 [Google ELECTRA](https://github.com/google-research/electra) 모델의 아키텍쳐를 기반으로 대용량 국내 특허문헌(약 466만 문헌, 5.4억 문장, 445억 토큰, 130GB)을 사전학습(pre-training)하였고, 무료로 제공하고 있습니다.
-<br>
+# 특허 분야에 특화된 한국어 AI 언어모델 KorPatELECTRA
+KorPatELECTRA(Korean Patent ELECTRA)는 [한국특허정보원](https://www.kipi.or.kr)이 연구개발한 AI 언어모델 입니다. 
+<br>특허분야 한국어 자연어처리 문제 해결 및 특허산업분야의 지능정보화 인프라 마련을 위해 기존 [Google ELECTRA](https://github.com/google-research/electra) 모델의 아키텍처를 기반으로 대용량 국내 특허문헌(약 466만 문헌, 5.4억 문장, 445억 토큰, 130GB)을 사전학습(pre-training) 하였습니다.
+
+
+KorPatELECTRA는 [Hugging Face](https://huggingface.co/KIPI-ai/KorPatElectra)를 통해 정식 배포하고 있습니다. 비상업적 용도로 이용하는 경우 별도의 사용신청이나 승인 절차 없이 무료로 다운로드하여 사용할 수 있으며, 상업적 이용은 [별도의 라이선스 협의 절차](#4-2-상업적-이용-안내)를 따릅니다.
+
 - KorPatELECTRA 관련 내용은 [KorPatELECTRA 논문](https://www.koreascience.or.kr/article/JAKO202209537230844.pdf)에서 확인 할 수 있습니다.
 - KorPatELECTRA [언론보도](https://www.e-patentnews.com/8665) 소개
 - Google BERT 기반 특허분야 특화된 언어모델 [KorPatBERT](https://github.com/kipi-ai/korpatbert) 소개
 &nbsp;
 
-## 
+## 목차
 - [1. KorPatELECTRA](#1-korpatelectra)
 - [2. KorPatELECTRA 개요](#2-korpatelectra-개요)
   - [2-1. 사전학습 환경](#2-1-사전학습-환경)
@@ -18,11 +21,10 @@ KorPatELECTRA(Korean Patent ELECTRA)는 [한국특허정보원](https://www.kipi
   - [3-1. 요구사항](#3-1-요구사항)
   - [3-2. 토크나이저](#3-2-토크나이저)
   - [3-3. 파인튜닝](#3-3-파인튜닝)
-- [4. KorPatELECTRA 신청 안내](#4-korpatelectra-사용-안내)
-  - [4-1. 사용신청 및 담당부서 안내](#4-1-사용신청-및-담당부서-안내)
-  - [4-2. 사용신청 절차](#4-2-사용신청-절차)
-  - [4-3. 제공 파일](#4-3-제공-파일)
-  - [4-4. 관련 서식](#4-4-관련-서식)
+- [4. KorPatELECTRA 배포 및 라이선스 안내](#4-korpatelectra-배포-및-라이선스-안내)
+  - [4-1. 모델 배포 안내](#4-1-모델-배포-안내)
+  - [4-2. 상업적 이용 안내](#4-2-상업적-이용-안내)
+  - [4-3. 담당부서 및 문의](#4-3-담당부서-및-문의)
  
 &nbsp;
 ## 1. KorPatELECTRA
@@ -61,15 +63,13 @@ KorPatELECTRA(Korean Patent ELECTRA)는 [한국특허정보원](https://www.kipi
 
 
 ### 2-4. 평가
-ELECTRA가 BERT 보다 모든 태스크에서 높은 성능을 보였고, KorPatBERT는 특허 CPC분류에서 높은 성능을 보였습니다.
-
-특히, KorPatELECTRA는 특허분야 학습 데이터 셋에서 가장 높은 성능 달성하였습니다.
-|<center> </center>|<center>vocab size</center>|<center>NER</br>(화학 특허)</center>|<center>Classification</br>(특허 CPC분류)</center>|<center>MRC</br>(PatQuAD)</center>|
+특허 분야 평가 결과, KorPatELECTRA는 비교 모델 중 화학 특허 개체명 인식(NER) 및 특허 상담 질의응답(MRC) 태스크에서 가장 높은 성능을 보였습니다. 특허 CPC 분류 태스크에서는 KorPatBERT가 가장 높은 성능을 보였습니다.
+|<center> </center>|<center>vocab size</center>|<center>NER<br>(화학 특허)</center>|<center>Classification<br>(특허 CPC분류)</center>|<center>MRC<br>(PatQuAD)</center>|
 |:--:|:--:|:--:|:--:|:--:|
 |Google BERT|11만|87.98|72.33|51.63/81.79|
-|<b>KorPatBERT</b>|<b>21400</b>|<b>87.89</b>|<b>76.32<b>|<b>76.21/85.61</b>|
+|<b>KorPatBERT</b>|<b>21400</b>|<b>87.89</b>|<b>76.32</b>|<b>76.21/85.61</b>|
 |KoELECTRA|35000|87.47|72.98|72.45/88.09|
-|<b>KorPatELECTRA</b>|<b>35000</b>|<b>91.01</b>|<b>73.90<b>|<b>77.47/89.85</b>|
+|<b>KorPatELECTRA</b>|<b>35000</b>|<b>91.01</b>|<b>73.90</b>|<b>77.47/89.85</b>|
 - NER(화학 특허) : 고분자 복합수지 특허의 개체명
 - Classification(특허 CPC분류) : CPC코드(632 labels)가 부여된 특허 문헌 분류
 - MRC(PatQuAD) : 특허 상담분야 질의응답 데이터 셋
@@ -78,7 +78,7 @@ ELECTRA가 BERT 보다 모든 태스크에서 높은 성능을 보였고, KorPat
 &nbsp;
 ## 3. KorPatELECTRA 사용 안내
 ### 3-1. 요구사항
-|<center>프로그램명</centeer>|<center>버전</centeer>|<center>설치 안내 경로</centeer>|<center>필수</centeer>|
+|<center>프로그램명</center>|<center>버전</center>|<center>설치 안내 경로</center>|<center>필수</center>|
 |:--:|:--:|:--:|:--:|
 |tensorflow|1.15.0|https://www.tensorflow.org/install/pip?hl=ko|Y|
 |mecab-ko|0.996-ko-0.0.2|https://bitbucket.org/eunjeon/mecab-ko-dic/src/master/|Y|
@@ -130,39 +130,19 @@ Google electra에서 공개한 학습 방식과 동일하며, torch버전으로�
 - [KoELECTRA](https://github.com/monologg/KoELECTRA)
 
 &nbsp;
-## 4. KorPatELECTRA 신청 안내
-### 4-1. 사용신청 및 담당부서 안내
-한국특허정보원 언어모델에 관심 있는 기관·기업, 연구자를 대상으로 일정한 절차를 통해 보급을 수행 중에 있습니다. 아래의 사용신청 절차에 따라 사용신청서 및 협약서를 작성하시어 담당자의 이메일로 신청·접수를 하시면 됩니다.
-- 담당부서 : IP디지털혁신센터 지능정보전략실
-- 모델제공 및 기타문의 : ai_support@kipi.or.kr
+## 4. KorPatELECTRA 배포 및 라이선스 안내
 
+### 4-1. 모델 배포 안내
+한국특허정보원은 특허 분야 자연어처리 연구 및 기술 활용을 지원하기 위해 KorPatELECTRA를 Hugging Face를 통해 정식 배포하고 있습니다.
 
-### 4-2. 사용신청 절차
-1. 언어모델 사용신청서([한글ver(1)](./docs/한국특허정보원_언어모델_사용신청서_한글.hwp), [워드ver(2)](./docs/한국특허정보원_언어모델_사용신청서_워드.docx)) 및 [협약서](./docs/한국특허정보원_언어모델_사용협약서.pdf) 서식을 내려 받아 원하는 모델을 선택하여(동시 선택 가능) 소속정보를 포함해 작성합니다.
-  * 본 언어모델은 활용현황 및 사후관리를 위하여 소속이 인증된 사용자를 대상으로 배포하며, 소속은 기관·기업 및 학교 도메인의 메일을 통해 접수해주시는 것으로 갈음합니다.
-2. 작성된 신청서류를 담당자 이메일(ai_support@kipi.or.kr)로 제출합니다.
-3. 제출서류하신 서류의 담당자 확인 이후 언어모델 및 사용자 매뉴얼을 이메일을 통해 제공받습니다. 
-4. 추후 본 언어모델을 활용하여 상업적 용도로의 사용을 위해서는 [라이선스](./docs/한국특허정보원_언어모델_상업용_라이선스_안내.pdf) 안내에 따라 관련내용을 작성하여 담당자에게 보내주시면 협의 후 진행이 가능합니다.
+비상업적 용도로 이용하는 기관·기업 및 연구자는 기존 사용신청서와 협약서 작성, 이메일 접수 및 승인 절차 없이 아래의 공식 배포 페이지에서 모델을 직접 다운로드하여 사용할 수 있습니다.
 
+- **공식 배포 페이지:** [Hugging Face — KIPI-ai/KorPatElectra](https://huggingface.co/KIPI-ai/KorPatElectra)
+- 제공 모델 및 파일에 관한 상세 정보는 공식 배포 페이지에서 확인할 수 있습니다.
 
-### 4-3. 제공 파일
-|<center>경로</centeer>|<center>파일명</centeer>|<center>설명</centeer>|
-|:--:|:--:|:--:|
-|/|pat_all_mecab_dic.csv|Mecab 특허사용자 사전|
-|/|vocab.txt|Vocabulary 파일|
-|/|tokenize.py|Tokenizer 파일(Bert tokenizer 동일)|
-|KorPatELECTRA/PT|pytorch_model.bin|torch 버전의 사전학습 언어모델|
-|KorPatELECTRA/PT|config.json|설정 파일|
-|KorPatELECTRA/PT|tokenizer_config.json|설정 파일|
-|KorPatELECTRA/TF|model.ckpt-1000000.data-00000-of-00001|tensorflow 버전의 사전학습 언어모델|
-|KorPatELECTRA/TF|model.ckpt-1000000.index|tensorflow 버전의 사전학습 언어모델|
-|KorPatELECTRA/TF|model.ckpt-1000000.meta|tensorflow 버전의 사전학습 언어모델|
+### 4-2. 상업적 이용 안내
+본 언어모델을 상업적 용도로 이용하고자 하는 경우에는 기존과 동일하게 [상업용 라이선스 안내](./docs/한국특허정보원_언어모델_상업용_라이선스_안내.pdf)에 따라 관련 내용을 작성하여 담당자 이메일(ai_support@kipi.or.kr)로 제출해 주시면, 협의 후 상업적 이용이 가능합니다.
 
-
-### 4-4. 관련 서식
- - 언어모델 사용신청서([한글ver(1)](./docs/한국특허정보원_언어모델_사용신청서_한글.hwp), [워드ver(2)](./docs/한국특허정보원_언어모델_사용신청서_워드.docx))
- - [사용협약서](./docs/한국특허정보원_언어모델_사용협약서.pdf)
- - [상업용 라이선스 안내](./docs/한국특허정보원_언어모델_상업용_라이선스_안내.pdf)
-
-	
-
+### 4-3. 담당부서 및 문의
+- 담당부서: IP디지털혁신센터 지능정보전략실
+- 모델 이용, 상업용 라이선스 및 기타 문의: [ai_support@kipi.or.kr](mailto:ai_support@kipi.or.kr)
